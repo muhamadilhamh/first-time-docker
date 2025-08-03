@@ -1,0 +1,30 @@
+# STEP 1: Gunakan image dasar Python
+FROM python:3.10-slim-buster
+
+# STEP 2: Atur direktori kerja di dalam container
+# WORKDIR /app berarti semua path relatif berikutnya akan dari sini
+WORKDIR /app
+
+# STEP 3: Salin file requirements.txt dan instal dependensi
+# Menyalin file requirements.txt ke direktori kerja /app
+COPY requirements.txt .
+
+# Menginstal dependensi Python dari requirements.txt
+# --no-cache-dir untuk menghindari penyimpanan cache pip yang tidak perlu di image
+# -r requirements.txt untuk menginstal dependensi dari file tersebut
+RUN pip install --no-cache-dir -r requirements.txt
+
+# STEP 4: Salin semua file aplikasi Anda ke dalam container
+# Menyalin semua konten dari konteks build (direktori 'project-1' Anda)
+# ke dalam direktori kerja /app di dalam container.
+COPY . .
+
+# STEP 5: Ekspos port yang digunakan aplikasi FastAPI/Uvicorn
+# Ini memberitahu Docker bahwa aplikasi di dalam container mendengarkan pada port ini.
+EXPOSE 8000
+
+# STEP 6: Perintah untuk menjalankan aplikasi ketika container dimulai
+# uvicorn main:app adalah perintah untuk menjalankan aplikasi FastAPI Anda.
+# --host 0.0.0.0 agar aplikasi dapat diakses dari luar container (dari host Docker).
+# --port 8000 memastikan Uvicorn mendengarkan di port yang sama dengan EXPOSE.
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

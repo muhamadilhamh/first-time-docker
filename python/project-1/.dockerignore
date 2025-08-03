@@ -1,0 +1,8 @@
+__pycache__/
+venv/
+Dockerfile.single
+// *.pyc
+// *.log
+// .env
+// .git/
+// .gitignore
